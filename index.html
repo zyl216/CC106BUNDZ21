@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Lessons Slideshow</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #c19a6b, #8b5e3c, #5c3a21);
+    overflow:hidden;
+    text-align:center;
+    color:#fff8dc;
+}
+
+/* ===== UNIQUE TITLE DESIGN ===== */
+.title-container{
+    margin-top:25px;
+    position:relative;
+}
+
+.title-container h1{
+    font-size:40px;
+    letter-spacing:3px;
+    font-weight:bold;
+    background: linear-gradient(to right, #fff8dc, #ffd700, #fff8dc);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow: 4px 4px 15px rgba(0,0,0,0.6);
+    position:relative;
+    display:inline-block;
+}
+
+/* Shine animation */
+.title-container h1::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine{
+    0%{ left:-100%; }
+    50%{ left:100%; }
+    100%{ left:100%; }
+}
+
+.title-line{
+    width:280px;
+    height:5px;
+    margin:10px auto;
+    background: linear-gradient(to right, #ffd700, #8b5e3c, #ffd700);
+    border-radius:5px;
+    box-shadow:0 0 15px rgba(255,215,0,0.7);
+}
+
+/* MAIN BUTTONS */
+.main-buttons{
+    margin:20px;
+}
+
+.main-buttons button{
+    background:linear-gradient(145deg,#a47149,#6b4226);
+    border:none;
+    padding:10px 22px;
+    margin:8px;
+    border-radius:25px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.main-buttons button:hover{
+    transform:scale(1.1);
+}
+
+/* SLIDESHOW CARD */
+.slideshow{
+    width:65%;
+    margin:15px auto;
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.3);
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    display:none;
+}
+
+.slide-title{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#ffe4c4;
+}
+
+.slide-content{
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.small-box{
+    width:60%;
+    margin:0 auto;
+    padding:10px;
+    background:rgba(139,94,60,0.8);
+    border-radius:12px;
+    font-size:14px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* NAV BUTTONS */
+.nav-buttons{
+    margin-top:20px;
+}
+
+.nav-buttons button{
+    background:#4b2e1e;
+    border:none;
+    padding:8px 18px;
+    margin:5px;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+}
+
+.nav-buttons button:hover{
+    background:#8b5e3c;
+}
+
+/* CLEAR FLOATING BUBBLES */
+.bubble{
+    position:absolute;
+    bottom:-100px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.4);
+    backdrop-filter:blur(4px);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:0.8;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="title-container">
+    <h1>Computer Hardware and Software Lessons</h1>
+    <div class="title-line"></div>
+</div>
+
+<div class="main-buttons">
+    <button onclick="startSlide('high')">High School</button>
+    <button onclick="startSlide('senior')">Senior High</button>
+    <button onclick="startSlide('college')">College</button>
+</div>
+
+<div class="slideshow" id="slideshow">
+    <div class="slide-title" id="slideTitle"></div>
+    <div class="slide-content" id="slideContent"></div>
+    <div class="small-box" id="slideExtra"></div>
+
+    <div class="nav-buttons">
+        <button onclick="prevSlide()">Previous</button>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+</div>
+
+<script>
+
+/* ===== YOUR ORIGINAL INFORMATION (UNCHANGED) ===== */
+
+const lessons = {
+high: [
+["Computer Hardware","Physical parts of a computer.","Example: Monitor, keyboard, mouse."],
+["Computer Software","Programs that run on a computer.","Example: MS Word, browser."],
+["CPU","Brain of the computer.","Processes instructions."],
+["RAM","Temporary memory.","Stores running programs."],
+["Storage","Device for saving files.","Example: HDD, SSD."],
+["Monitor","Displays output.","Visual screen."],
+["Keyboard","Input typing device.","Used for text entry."],
+["Mouse","Pointing device.","Click and select items."],
+["Operating System","Controls the system.","Windows, Linux."],
+["USB Drive","Portable storage.","Transfers files."],
+["Internet","Global network.","Access information."],
+["File Management","Organizing files.","Folders and directories."],
+["Input Device","Enters data.","Keyboard, mouse."],
+["Output Device","Shows result.","Monitor, printer."],
+["Printer","Prints documents.","Hard copy output."],
+["Scanner","Scans documents.","Digital copy."],
+["Shutdown","Proper turning off.","Prevents damage."],
+["Antivirus","Removes threats.","Security tool."],
+["Malware","Harmful software.","Virus, spyware."],
+["Typing Skills","Typing ability.","Speed and accuracy."]
+],
+
+senior: [
+["Motherboard","Main board of system.","Connects components."],
+["BIOS","Boot program.","Starts hardware."],
+["SSD","Fast storage.","No moving parts."],
+["Networking","Connecting devices.","LAN, WAN."],
+["IP Address","Device identifier.","Unique number."],
+["Assembly","Building PC.","Installing parts."],
+["Drivers","Hardware software.","Allows communication."],
+["Cloud Storage","Online storage.","Google Drive."],
+["Linux","Open OS.","Free system."],
+["Windows","Microsoft OS.","Popular system."],
+["Troubleshooting","Fixing issues.","Diagnosing problems."],
+["Backup","Copying data.","Prevents loss."],
+["Malware","System threat.","Harmful code."],
+["Firewall","Network security.","Blocks attacks."],
+["Router","Internet device.","Distributes network."],
+["Switch","Network device.","Connects PCs."],
+["Programming","Writing code.","Basic logic."],
+["Maintenance","Cleaning PC.","Improves lifespan."],
+["Power Supply","Provides electricity.","Powers system."],
+["RAM","Working memory.","Temporary storage."]
+],
+
+college: [
+["Architecture","Computer structure.","System design."],
+["Microprocessor","CPU chip.","Executes instructions."],
+["Database","Organized data.","SQL systems."],
+["Algorithm","Problem solving steps.","Logical process."],
+["Data Structure","Organizing data.","Arrays, lists."],
+["Cybersecurity","Digital protection.","Prevents attacks."],
+["AI","Smart machines.","Automation."],
+["Cloud Computing","Online services.","Remote servers."],
+["Virtualization","Virtual machines.","Software-based systems."],
+["Web Development","Building websites.","HTML, CSS."],
+["Mobile Dev","App creation.","Android, iOS."],
+["OOP","Object programming.","Classes and objects."],
+["Networking","System connection.","Protocols."],
+["Security","Data protection.","Encryption."],
+["Software Eng.","Building systems.","Development cycle."],
+["Analysis","Studying systems.","Requirements."],
+["Project Mgmt.","Managing IT projects.","Planning."],
+["Embedded Systems","Special computers.","Devices control."],
+["Enterprise Systems","Business systems.","ERP."],
+["Ethical Hacking","Security testing.","Legal hacking."]
+]
+};
+
+let currentCategory="";
+let currentSlide=0;
+
+function startSlide(category){
+    currentCategory=category;
+    currentSlide=0;
+    document.getElementById("slideshow").style.display="block";
+    showSlide();
+}
+
+function showSlide(){
+    document.getElementById("slideTitle").innerText=
+        lessons[currentCategory][currentSlide][0];
+    document.getElementById("slideContent").innerText=
+        lessons[currentCategory][currentSlide][1];
+    document.getElementById("slideExtra").innerText=
+        lessons[currentCategory][currentSlide][2];
+}
+
+function nextSlide(){
+    if(currentSlide < lessons[currentCategory].length-1){
+        currentSlide++;
+        showSlide();
+    }
+}
+
+function prevSlide(){
+    if(currentSlide > 0){
+        currentSlide--;
+        showSlide();
+    }
+}
+
+/* Floating bubbles */
+for(let i=0;i<30;i++){
+    let bubble=document.createElement("div");
+    bubble.classList.add("bubble");
+    bubble.style.left=Math.random()*100+"vw";
+    let size=Math.random()*50+20;
+    bubble.style.width=size+"px";
+    bubble.style.height=size+"px";
+    bubble.style.animationDuration=(Math.random()*10+10)+"s";
+    document.body.appendChild(bubble);
+}
+
+</script>
+
+</body>
+</html>
